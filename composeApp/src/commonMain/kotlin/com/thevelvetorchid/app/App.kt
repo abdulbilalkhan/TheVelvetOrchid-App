@@ -122,8 +122,8 @@ private fun HomeDashboard(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("THE VELVET ORCHID", color = Orchid, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                VelvetOrchidBrandLogo()
                 Text("A little care, just for you.", color = Muted, fontSize = 13.sp)
             }
             Text("♡", color = Orchid, fontSize = 26.sp)
