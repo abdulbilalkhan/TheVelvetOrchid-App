@@ -369,11 +369,13 @@ private fun WhiteCard(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun Metric(title: String, value: String, detail: String, modifier: Modifier, action: () -> Unit) {
-    WhiteCard {
-        Text(value, color = Orchid, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-        Text(title, color = Orchid, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-        Text(detail, color = Muted, fontSize = 10.sp)
-        TextButton(onClick = action) { Text("Open →", color = Orchid) }
+    Surface(color = Color.White, shape = RoundedCornerShape(20.dp), modifier = modifier) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(value, color = Orchid, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+            Text(title, color = Orchid, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+            Text(detail, color = Muted, fontSize = 10.sp)
+            TextButton(onClick = action) { Text("Open →", color = Orchid) }
+        }
     }
 }
 
@@ -422,7 +424,5 @@ private fun InfoDialog(title: String, body: String, close: () -> Unit) {
 
 @Composable
 private fun CameraCaptureControl(enabled: Boolean, onCaptured: () -> Unit, onUnavailable: () -> Unit) {
-    Button(onClick = { if (enabled) onUnavailable() }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
-        Text(if (enabled) "Open camera" else "Give photo consent to continue")
-    }
+    PlatformCameraCapture(enabled, onCaptured, onUnavailable)
 }
