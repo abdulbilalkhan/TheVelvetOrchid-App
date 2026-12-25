@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 @Composable
 actual fun PlatformCameraCapture(
     enabled: Boolean,
-    onCaptured: () -> Unit,
+    onCaptured: (ByteArray) -> Unit,
     onUnavailable: () -> Unit
 ) {
     Button(onClick = onUnavailable, enabled = enabled) {
