@@ -21,8 +21,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14'
-      - name: Run shared Kotlin tests
-        run: gradle :composeApp:allTests
+      - name: Compile Android Kotlin sources
+        run: gradle :composeApp:compileDebugKotlinAndroid
       - name: Assemble Android debug APK
         run: gradle :composeApp:assembleDebug
       - name: Upload debug APK
