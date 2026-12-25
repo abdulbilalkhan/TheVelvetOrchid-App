@@ -5,6 +5,6 @@ import androidx.compose.runtime.Composable
 @Composable
 expect fun PlatformCameraCapture(
     enabled: Boolean,
-    onCaptured: () -> Unit,
+    onCaptured: (ByteArray) -> Unit,
     onUnavailable: () -> Unit
 )
