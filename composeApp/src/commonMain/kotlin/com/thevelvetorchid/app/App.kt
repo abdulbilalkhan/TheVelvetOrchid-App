@@ -148,25 +148,25 @@ private fun HomePage(language: String, requests: Int, cart: Int, care: () -> Uni
 private fun CarePage(askDiva: () -> Unit) {
     var type by remember { mutableStateOf("Skin") }
     var consent by remember { mutableStateOf(false) }
-    var captured by remember { mutableStateOf(false) }
+    var capturedBytes by remember { mutableStateOf<ByteArray?>(null) }
     var unavailable by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
         VelvetOrchidBrandLogo()
         Text("Your care journey", color = Orchid, fontSize = 27.sp, fontWeight = FontWeight.SemiBold)
         Text("A guided starting point for skin and hair concerns.", color = Muted, fontSize = 13.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill("Skin", type == "Skin") { type = "Skin"; captured = false }
-            Pill("Hair & scalp", type == "Hair") { type = "Hair"; captured = false }
+            Pill("Skin", type == "Skin") { type = "Skin"; capturedBytes = null }
+            Pill("Hair & scalp", type == "Hair") { type = "Hair"; capturedBytes = null }
         }
         WhiteCard {
             Text(if (type == "Skin") "Skin photo journey" else "Hair & scalp photo journey", color = Orchid, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
             Text(if (type == "Skin") "Use soft natural light, a clean face and no beauty filters. Keep your face centred." else "Part your hair to show the scalp area. Use bright, even light and avoid filters.", color = Muted, fontSize = 12.sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = consent, onCheckedChange = { consent = it; captured = false })
+                Checkbox(checked = consent, onCheckedChange = { consent = it; capturedBytes = null })
                 Text("I consent to capture this photo for my clinic assessment.", color = Orchid, fontSize = 11.sp)
             }
-            CameraCaptureControl(enabled = consent, onCaptured = { captured = true }, onUnavailable = { unavailable = true })
-            if (captured) Text("Photo captured on this device. No AI analysis has been performed.", color = Orchid, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            CameraCaptureControl(enabled = consent, onCaptured = { capturedBytes = it }, onUnavailable = { unavailable = true })
+            if (capturedBytes != null) Text("Photo captured in temporary app memory (" + capturedBytes!!.size + " bytes). It has not been uploaded or analysed.", color = Orchid, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             Text("Preview mode: photos are not uploaded. Secure upload, analysis service and doctor review are not connected yet.", color = Muted, fontSize = 11.sp)
         }
         Heading("What happens next", "YOUR JOURNEY")
@@ -423,6 +423,6 @@ private fun InfoDialog(title: String, body: String, close: () -> Unit) {
 }
 
 @Composable
-private fun CameraCaptureControl(enabled: Boolean, onCaptured: () -> Unit, onUnavailable: () -> Unit) {
+private fun CameraCaptureControl(enabled: Boolean, onCaptured: (ByteArray) -> Unit, onUnavailable: () -> Unit) {
     PlatformCameraCapture(enabled, onCaptured, onUnavailable)
 }
