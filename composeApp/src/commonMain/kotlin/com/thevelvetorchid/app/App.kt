@@ -167,6 +167,17 @@ private fun HomeDashboard(
             }
         }
 
+        Text("Skin & hair treatment plans", color = Orchid, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
+        Surface(shape = RoundedCornerShape(22.dp), color = Color.White, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("CARE INFORMATION", color = Gold, fontSize = 10.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
+                Text("Understand your treatment options", color = Orchid, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Text("Explore skin and hair treatment details, session estimates, expected timelines, aftercare, possible risks and transparent clinic-published costs.", color = Muted, fontSize = 12.sp)
+                Text("Only packages reviewed and published by the clinic doctor will appear here. Your suitability and final plan are confirmed after consultation.", color = Muted, fontSize = 11.sp)
+                Text("Treatment catalogue is being prepared by the clinic team.", color = Orchid, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            }
+        }
+
         Text("From the clinic shop", color = Orchid, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ProductTeaser("Skin essentials", "Thoughtfully selected skincare")
