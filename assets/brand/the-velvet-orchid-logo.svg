@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<rect width="800" height="800" fill="#F6F0E9"/>
+<circle cx="400" cy="300" r="230" fill="none" stroke="#C5A46D" stroke-width="7"/>
+<g fill="#D99BAF" stroke="#6D334D" stroke-width="5">
+<ellipse cx="400" cy="190" rx="58" ry="132"/>
+<ellipse cx="400" cy="190" rx="58" ry="132" transform="rotate(72 400 300)"/>
+<ellipse cx="400" cy="190" rx="58" ry="132" transform="rotate(144 400 300)"/>
+<ellipse cx="400" cy="190" rx="58" ry="132" transform="rotate(216 400 300)"/>
+<ellipse cx="400" cy="190" rx="58" ry="132" transform="rotate(288 400 300)"/>
+</g>
+<circle cx="400" cy="300" r="45" fill="#6D334D" stroke="#C5A46D" stroke-width="8"/>
+<text x="400" y="630" text-anchor="middle" fill="#49323B" font-family="Georgia,serif" font-size="58" letter-spacing="4">THE VELVET ORCHID</text>
+<path d="M120 670 H680" stroke="#C5A46D" stroke-width="4"/>
+<text x="400" y="725" text-anchor="middle" fill="#6D334D" font-family="Georgia,serif" font-size="35" letter-spacing="14">CLINIC</text>
+</svg>
