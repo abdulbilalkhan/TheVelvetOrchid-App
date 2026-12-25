@@ -25,3 +25,10 @@ jobs:
         run: gradle :composeApp:allTests
       - name: Assemble Android debug APK
         run: gradle :composeApp:assembleDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: velvet-orchid-debug-apk
+          path: composeApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
