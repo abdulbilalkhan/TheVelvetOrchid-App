@@ -43,12 +43,14 @@ class KeycloakAuth(context: Context) {
 
     fun isSignedIn(): Boolean = !prefs.getString("access_token", null).isNullOrBlank()
 
+    private fun localServiceConfiguration() = AuthorizationServiceConfiguration(
+        Uri.parse("http://10.0.2.2:8081/realms/velvet-orchid-test/protocol/openid-connect/auth"),
+        Uri.parse("http://10.0.2.2:8081/realms/velvet-orchid-test/protocol/openid-connect/token")
+    )
+
     fun startAuthorization(onReady: (android.content.Intent?, Exception?) -> Unit) {
-        AuthorizationServiceConfiguration.fetchFromIssuer(Uri.parse(ISSUER)) { config, error ->
-            if (error != null || config == null) {
-                onReady(null, error ?: IllegalStateException("Unable to load Keycloak configuration"))
-                return@fetchFromIssuer
-            }
+        try {
+            val config = localServiceConfiguration()
             val request = AuthorizationRequest.Builder(
                 config,
                 CLIENT_ID,
@@ -57,6 +59,8 @@ class KeycloakAuth(context: Context) {
             ).setScopes("openid", "profile", "email", "roles")
                 .build()
             onReady(service.getAuthorizationRequestIntent(request), null)
+        } catch (error: Exception) {
+            onReady(null, error)
         }
     }
 
@@ -87,23 +91,18 @@ class KeycloakAuth(context: Context) {
             onComplete(false)
             return
         }
-        AuthorizationServiceConfiguration.fetchFromIssuer(Uri.parse(ISSUER)) { config, configError ->
-            if (configError != null || config == null) {
+        val config = localServiceConfiguration()
+        val request = TokenRequest.Builder(config, CLIENT_ID)
+            .setGrantType("refresh_token")
+            .setRefreshToken(refresh)
+            .build()
+        service.performTokenRequest(request) { token, tokenError ->
+            if (tokenError != null || token == null || token.accessToken.isNullOrBlank()) {
+                clear()
                 onComplete(false)
-                return@fetchFromIssuer
-            }
-            val request = TokenRequest.Builder(config, CLIENT_ID)
-                .setGrantType("refresh_token")
-                .setRefreshToken(refresh)
-                .build()
-            service.performTokenRequest(request) { token, tokenError ->
-                if (tokenError != null || token == null || token.accessToken.isNullOrBlank()) {
-                    clear()
-                    onComplete(false)
-                } else {
-                    saveTokens(token)
-                    onComplete(true)
-                }
+            } else {
+                saveTokens(token)
+                onComplete(true)
             }
         }
     }
