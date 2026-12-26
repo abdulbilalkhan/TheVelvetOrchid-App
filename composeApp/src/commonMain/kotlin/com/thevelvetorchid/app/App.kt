@@ -36,7 +36,7 @@ private val clinicProducts = listOf(
 )
 
 @Composable
-fun App() {
+fun App(authStatus: String = "Not signed in", onSignIn: () -> Unit = {}, onSignOut: () -> Unit = {}) {
     var tab by remember { mutableIntStateOf(0) }
     var diva by remember { mutableStateOf(false) }
     var booking by remember { mutableStateOf(false) }
@@ -69,7 +69,7 @@ fun App() {
                     1 -> CarePage({ diva = true })
                     2 -> BookingsPage(requests, { booking = true })
                     3 -> ShopPage(bag, { bag.add(it) }, { cartOpen = true })
-                    else -> ProfilePage(language, { language = it }, { privacy = true }, { tab = 2 })
+                    else -> ProfilePage(language, { language = it }, { privacy = true }, { tab = 2 }, authStatus, onSignIn, onSignOut)
                 }
                 if (tab != 0) {
                     Surface(color = Orchid, shape = CircleShape, modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp)) {
@@ -220,13 +220,19 @@ private fun ShopPage(bag: List<ClinicProduct>, add: (ClinicProduct) -> Unit, ope
 }
 
 @Composable
-private fun ProfilePage(language: String, setLanguage: (String) -> Unit, privacy: () -> Unit, bookings: () -> Unit) {
+private fun ProfilePage(language: String, setLanguage: (String) -> Unit, privacy: () -> Unit, bookings: () -> Unit, authStatus: String, onSignIn: () -> Unit, onSignOut: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         VelvetOrchidBrandLogo()
         Text("Your space", color = Orchid, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
         WhiteCard {
             Text("Your clinic profile", color = Orchid, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
-            Text("Sign-in is not connected in this preview. Patient records will appear after secure authentication.", color = Muted, fontSize = 11.sp)
+            Text(authStatus, color = Muted, fontSize = 12.sp)
+            if (authStatus == "Signed in") {
+                Button(onClick = onSignOut, modifier = Modifier.fillMaxWidth()) { Text("Sign out") }
+            } else {
+                Button(onClick = onSignIn, modifier = Modifier.fillMaxWidth()) { Text("Sign in securely") }
+                Text("Sign in with your clinic account to access your private records.", color = Muted, fontSize = 11.sp)
+            }
         }
         ProfileAction("My appointments", "Review your requests and visit history", bookings)
         ProfileAction("Assessment history", "Your skin and hair photo journey", privacy)
