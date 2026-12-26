@@ -51,8 +51,8 @@ class MainActivity : ComponentActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != KeycloakAuth.REQUEST_CODE) return
-        val response = AuthorizationResponse.fromIntent(data)
-        val error = AuthorizationException.fromIntent(data)
+        val response = AuthorizationResponse.fromIntent(data ?: Intent())
+        val error = AuthorizationException.fromIntent(data ?: Intent())
         auth.exchangeAuthorizationResponse(response, error) { success, message ->
             runOnUiThread { authStatus = if (success) "Signed in" else message }
         }
